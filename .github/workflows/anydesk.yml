@@ -1,0 +1,19 @@
+name: AnyDesk Web Connect
+
+on:
+  workflow_dispatch:
+
+jobs:
+  anydesk:
+    runs-on: windows-2022
+    steps:
+      - name: Install AnyDesk
+        run: |
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "$env:USERPROFILE\AnyDesk.exe"
+          Start-Process -Wait -FilePath "$env:USERPROFILE\AnyDesk.exe" -ArgumentList "--silent --install"
+          Start-Sleep -Seconds 10
+          & "C:\Program Files (x86)\AnyDesk\AnyDesk.exe" --get-id
+          Write-Output "=============================="
+          Write-Output "AnyDesk نصب شد! آدرس رو کپی کن"
+          Write-Output "=============================="
+          for ($i = 0; $i -lt 360; $i++) { Start-Sleep -Seconds 60 }
